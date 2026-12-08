@@ -109,8 +109,8 @@ namespace KulibinSpace.AudioDepot {
 						//AudioSource cloneSrc = Abstract.CopyComponent<AudioSource>(src, clone);
 						// поскольку CopyComponent копирует и Local File Identifier, пришлось от него отказаться.
 						AudioSource cloneSrc = clone.AddComponent<AudioSource>();
-						cloneSrc.time = phase.time;
 						cloneSrc.clip = clip.audioclip;
+						cloneSrc.time = phase.time; // только после присваивания клипа!
 						cloneSrc.outputAudioMixerGroup = src.outputAudioMixerGroup;
 						cloneSrc.volume = clip.volume;
 						// дополнительный компонент 
